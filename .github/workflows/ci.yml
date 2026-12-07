@@ -83,7 +83,7 @@ jobs:
     if: github.event_name != 'schedule'
     name: test ${{ matrix.os }} ${{ matrix.rust }}${{ matrix.features && format(' ({0})', matrix.features) || '' }}
     runs-on: >-
-      ${{ github.repository == 'SatoshiAndKin/solar' && (matrix.os == 'ubuntu-latest' && 'ski-kvm-public-tests-large' || matrix.os) || format('depot-{0}', matrix.os) }}
+      ${{ github.repository == 'SatoshiAndKin/solar' && matrix.os || format('depot-{0}', matrix.os) }}
     timeout-minutes: 45
     permissions:
       id-token: write
@@ -328,7 +328,7 @@ jobs:
   solsymdiff-campaign:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     name: solsymdiff campaign
-    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-build' || 'depot-ubuntu-latest-4' }}
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ubuntu-latest' || 'depot-ubuntu-latest-4' }}
     timeout-minutes: 360
     permissions:
       id-token: write

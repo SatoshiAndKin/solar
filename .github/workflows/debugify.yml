@@ -28,7 +28,7 @@ env:
 jobs:
   audit:
     name: debug info audit
-    runs-on: depot-ubuntu-latest-8
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ubuntu-latest' || 'depot-ubuntu-latest-8' }}
     timeout-minutes: 45
     permissions:
       id-token: write
