@@ -26,7 +26,7 @@ env:
 jobs:
   evm-rules:
     name: EVM word and stack proofs
-    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-tests-large' || 'depot-ubuntu-latest-8' }}
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ubuntu-latest' || 'depot-ubuntu-latest-8' }}
     timeout-minutes: 45
     permissions:
       id-token: write
