@@ -26,7 +26,7 @@ env:
 jobs:
   evm-rules:
     name: EVM word and stack proofs
-    runs-on: depot-ubuntu-latest-8
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ubuntu-latest' || 'depot-ubuntu-latest-8' }}
     timeout-minutes: 45
     permissions:
       id-token: write
@@ -82,7 +82,8 @@ jobs:
   test:
     if: github.event_name != 'schedule'
     name: test ${{ matrix.os }} ${{ matrix.rust }}${{ matrix.features && format(' ({0})', matrix.features) || '' }}
-    runs-on: depot-${{ matrix.os }}
+    runs-on: >-
+      ${{ github.repository == 'SatoshiAndKin/solar' && matrix.os || format('depot-{0}', matrix.os) }}
     timeout-minutes: 45
     permissions:
       id-token: write
@@ -174,7 +175,7 @@ jobs:
   python:
     if: github.event_name != 'schedule'
     name: Python
-    runs-on: depot-ubuntu-latest-4
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-build' || 'depot-ubuntu-latest-4' }}
     timeout-minutes: 30
     permissions:
       id-token: write
@@ -205,7 +206,7 @@ jobs:
   fandango:
     if: github.event_name != 'schedule'
     name: fandango
-    runs-on: depot-ubuntu-latest
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-small' || 'depot-ubuntu-latest' }}
     timeout-minutes: 45
     continue-on-error: true
     permissions:
@@ -263,7 +264,7 @@ jobs:
   solsymdiff:
     if: github.event_name != 'schedule'
     name: solsymdiff
-    runs-on: depot-ubuntu-latest-4
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-build' || 'depot-ubuntu-latest-4' }}
     timeout-minutes: 30
     permissions:
       id-token: write
@@ -289,7 +290,7 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
         with:
-          version: nightly
+          version: ${{ github.repository == 'SatoshiAndKin/solar' && 'v1.10.0' || 'nightly' }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: .python-version
@@ -327,7 +328,7 @@ jobs:
   solsymdiff-campaign:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     name: solsymdiff campaign
-    runs-on: depot-ubuntu-latest-4
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ubuntu-latest' || 'depot-ubuntu-latest-4' }}
     timeout-minutes: 360
     permissions:
       id-token: write
@@ -353,7 +354,7 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
         with:
-          version: nightly
+          version: ${{ github.repository == 'SatoshiAndKin/solar' && 'v1.10.0' || 'nightly' }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: .python-version
@@ -390,7 +391,7 @@ jobs:
   feature-checks:
     if: github.event_name != 'schedule'
     name: features
-    runs-on: depot-ubuntu-latest-4
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-build' || 'depot-ubuntu-latest-4' }}
     timeout-minutes: 45
     permissions:
       id-token: write
@@ -422,7 +423,7 @@ jobs:
 
   wasm:
     if: github.event_name != 'schedule'
-    runs-on: depot-ubuntu-latest
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-small' || 'depot-ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       id-token: write
@@ -451,7 +452,7 @@ jobs:
 
   typos:
     if: github.event_name != 'schedule'
-    runs-on: depot-ubuntu-latest
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-small' || 'depot-ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       id-token: write
@@ -466,7 +467,7 @@ jobs:
 
   clippy:
     if: github.event_name != 'schedule'
-    runs-on: depot-ubuntu-latest
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-small' || 'depot-ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       id-token: write
@@ -494,7 +495,7 @@ jobs:
 
   docs:
     if: github.event_name != 'schedule'
-    runs-on: depot-ubuntu-latest
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-small' || 'depot-ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       id-token: write
@@ -522,7 +523,7 @@ jobs:
 
   fmt:
     if: github.event_name != 'schedule'
-    runs-on: depot-ubuntu-latest
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-small' || 'depot-ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       id-token: write
