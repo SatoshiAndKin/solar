@@ -16,7 +16,7 @@ on:
 
 env:
   # setup-python upgrades pip, which fails while the newest pip is too new for the package policy.
-  PIP_UPLOADED_PRIOR_TO: P7D
+  PIP_UPLOADED_PRIOR_TO: P3D
   CARGO_TERM_COLOR: always
   RUSTC_WRAPPER: "sccache"
   PINNED_SCCACHE_VERSION: v0.19.0
