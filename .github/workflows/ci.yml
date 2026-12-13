@@ -175,7 +175,7 @@ jobs:
   python:
     if: github.event_name != 'schedule'
     name: Python
-    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-build' || 'depot-ubuntu-latest-4' }}
+    runs-on: ${{ github.repository == 'SatoshiAndKin/solar' && 'ski-kvm-public-shell-four-cpu' || 'depot-ubuntu-latest-4' }}
     timeout-minutes: 30
     permissions:
       id-token: write
