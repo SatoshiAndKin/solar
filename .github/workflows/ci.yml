@@ -158,7 +158,7 @@ jobs:
           cache-on-failure: true
           cache-targets: false
       - name: test
-        run: cargo nextest run --profile ci --workspace --features "${{ matrix.features || '' }}"
+        run: cargo nextest run --fail-fast --profile ci --workspace --features "${{ matrix.features || '' }}"
         env:
           # Also runs every `run-call` on the scheduled runtime EVM IR through the EVM IR
           # interpreter, which must agree with the EVM. The check does not depend on the host, so
