@@ -199,6 +199,10 @@ jobs:
       - name: Install Lean
         run: bash .github/scripts/install_lean.sh
       - name: Python checks and tests
+        env:
+          # Five xdist workers oversubscribed the four-vCPU guest. Leave a
+          # core for Lean's solver subprocesses and the checker.
+          PYTEST_XDIST_AUTO_NUM_WORKERS: "3"
         run: bash scripts/check-python.sh
 
   fandango:
