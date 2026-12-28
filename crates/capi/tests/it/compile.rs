@@ -30,10 +30,17 @@ fn compile_frees_thread_pool() {
     for _ in 0..10 {
         compile();
     }
-    // Pool threads exit asynchronously after the pool drops.
+    // The spawner can still start workers after the pool drops. Confirm the
+    // count across two samples and use the same sample for the timeout check.
     let deadline = Instant::now() + Duration::from_secs(30);
-    while threads() > before && Instant::now() < deadline {
+    let mut previous = None;
+    loop {
+        let current = threads();
+        if current == before && previous == Some(before) {
+            break;
+        }
+        assert!(Instant::now() < deadline, "expected {before} threads, found {current}");
+        previous = Some(current);
         std::thread::sleep(Duration::from_millis(10));
     }
-    assert_eq!(threads(), before);
 }
