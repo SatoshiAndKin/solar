@@ -1,0 +1,2 @@
+required_test_checks = ["EVM word and stack proofs", "Python", "test ubuntu-latest stable"]
+test_workflows = [".github/workflows/ci.yml"]
